@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T Sameer | Student Portfolio</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- CSS Variables for easy theming ----- */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #7c3aed;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+      --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Animated gradient background for body */
+    body {
+      background: linear-gradient(-45deg, #f1f5f9, #ffffff, #e0f2fe, #f1f5f9);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      backdrop-filter: blur(2px); /* subtle glass effect */
+    }
+
+    /* ----- Animations ----- */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* ----- Reusable section style ----- */
+    .section {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: var(--transition);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .section:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-image-slice: 1;
+      display: inline-block;
+    }
+
+    .section-subtitle {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    /* ----- Hero with Profile Icon ----- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 2.5rem;
+      border-radius: 40px;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Profile Avatar - Icon with initials */
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 600;
+      color: white;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+      border: 4px solid white;
+      transition: var(--transition);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05) rotate(3deg);
+      box-shadow: 0 20px 30px rgba(124, 58, 237, 0.4);
+    }
+
+    .hero-info {
+      flex: 1;
+    }
+
+    .hero-info h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .hero-info .tagline {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    .hero-info .location {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .hero-contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 2rem;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      padding: 1.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.6);
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .hero-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .hero-contact-item i {
+      color: var(--primary);
+      width: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-contact-item:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    /* ----- Skills tags with glow ----- */
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-category {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      padding: 1.8rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .skill-category:hover {
+      background: rgba(255,255,255,0.8);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .skill-category h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-tag {
+      background: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .skill-tag:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 8px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    /* ----- Project Card with glow ----- */
+    .project-card {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -10px rgba(37, 99, 235, 0.3);
+      border-color: var(--primary);
+    }
+
+    .project-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-tech {
+      display: inline-block;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      color: var(--primary-dark);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    .project-features {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .project-features li {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .project-features i {
+      color: var(--primary);
+    }
+
+    /* Resume items */
+    .resume-item {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .resume-item:hover {
+      background: rgba(255,255,255,0.9);
+      transform: translateX(5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resume-item h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .resume-item .meta {
+      color: var(--primary);
+      font-weight: 500;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    /* Soft skills */
+    .soft-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .soft-skill {
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .soft-skill:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -5px var(--primary);
+    }
+
+    /* Social links with glow */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 2rem;
+      transition: var(--transition);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .social-links a:hover {
+      color: white;
+      background: var(--primary);
+      transform: translateY(-5px) rotate(8deg);
+      box-shadow: 0 10px 25px var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2rem 0 1rem;
+      border-top: 1px solid rgba(255,255,255,0.5);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      .hero-contact {
+        grid-template-columns: 1fr;
+      }
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero with Profile Icon -->
+    <div class="hero">
+      <div class="profile-avatar">TS</div>
+      <div class="hero-info">
+        <h1>T Sameer</h1>
+        <div class="tagline">Web Development Enthusiast</div>
+        <div class="location"><i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i> From India · First-year BTech Student</div>
+        <div style="margin-top: 1rem; color: var(--text-muted);">
+          <i class="fas fa-check-circle" style="color: var(--primary);"></i> Available for opportunities
+        </div>
+      </div>
+      <div class="hero-contact">
+        <a href="tel:+919392697815" class="hero-contact-item"><i class="fas fa-phone-alt"></i> +91 93926 97815</a>
+        <a href="mailto:sameerrock697@gmail.com" class="hero-contact-item"><i class="fas fa-envelope"></i> sameerrock697@gmail.com</a>
+        <a href="https://www.linkedin.com/in/t-sameer-5a23ba345" target="_blank" class="hero-contact-item"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="https://github.com/TSameer007" target="_blank" class="hero-contact-item"><i class="fab fa-github"></i> GitHub</a>
+        <span class="hero-contact-item"><i class="fas fa-graduation-cap"></i> Santhiram Engineering College</span>
+        <span class="hero-contact-item"><i class="fas fa-code"></i> First Year · CSE</span>
+      </div>
+    </div>
+
+    <!-- About Me -->
+    <section class="section">
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text" style="color: var(--text-muted); font-size: 1.1rem;">First-year BTech Computer Science student with a strong interest in web development. Looking for opportunities to improve practical skills in frontend and backend development while contributing to real-world projects. Passionate about building solutions that connect people and opportunities.</p>
+    </section>
+
+    <!-- Resume: Education & Workshop -->
+    <section class="section">
+      <h2 class="section-title">Resume</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+          <h3 class="section-subtitle">Education</h3>
+          <div class="resume-item">
+            <h4>BTech Computer Science Engineering</h4>
+            <div class="meta">Santhiram Engineering College · 2024 - Present</div>
+            <p style="color: var(--text-muted);">Currently in First Year · Relevant coursework: Web Development, Programming Fundamentals</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="section-subtitle">Workshops</h3>
+          <div class="resume-item">
+            <h4>Web Development Workshop</h4>
+            <div class="meta">Brainovision · 2024</div>
+            <p style="color: var(--text-muted);">Hands-on training in modern web technologies and best practices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-wrapper">
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Frontend</h3>
+          <div class="skill-items">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript (basic)</span>
+            <span class="skill-tag">Responsive Design</span>
+            <span class="skill-tag">React (learning)</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-server"></i> Backend</h3>
+          <div class="skill-items">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-tools"></i> Tools</h3>
+          <div class="skill-items">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Postman</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Project -->
+    <section class="section">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="project-card">
+        <div class="project-title">Student Freelance Website</div>
+        <span class="project-tech">Full‑Stack Web Development</span>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">A platform to help students find freelance opportunities and connect with clients. Built with modern web technologies to provide a seamless experience.</p>
+        <ul class="project-features">
+          <li><i class="fas fa-angle-right"></i> User authentication and profile management</li>
+          <li><i class="fas fa-angle-right"></i> Job listing and application system</li>
+          <li><i class="fas fa-angle-right"></i> Responsive frontend interface</li>
+          <li><i class="fas fa-angle-right"></i> Backend API for data handling</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Soft Skills -->
+    <section class="section">
+      <h2 class="section-title">Soft Skills</h2>
+      <div class="soft-skills">
+        <span class="soft-skill">Communication</span>
+        <span class="soft-skill">Adaptability</span>
+        <span class="soft-skill">Team Collaboration</span>
+        <span class="soft-skill">Problem Solving</span>
+        <span class="soft-skill">Quick Learner</span>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="section" style="text-align: center;">
+      <h2 class="section-title">Let's Connect</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Interested in web development collaborations or opportunities? Reach out!</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/t-sameer-5a23ba345" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/TSameer007" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:sameerrock697@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 T Sameer. Designed with <i class="fas fa-heart" style="color: var(--primary);"></i> and modern effects.</p>
+    </footer>
+  </div>
+</body>
+</html>
